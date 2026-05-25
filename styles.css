@@ -1,0 +1,673 @@
+/* ==========================================================================
+   AMENITY CREATIVE — STYLESHEET
+   Produtora de audiovisual para eventos
+   Estilos compartilhados entre index.html e portfolio.html
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS — cores, fontes e marca
+   -------------------------------------------------------------------------- */
+:root{
+  /* Cores da marca */
+  --ink:      #0B0B0F;   /* preto da marca (texto, fundos escuros) */
+  --bg:       #EBEDF1;   /* fundo principal — cinza frio claro */
+  --surface:  #F4F5F8;   /* superfícies elevadas, seções alternadas */
+  --line:     #D4D7DE;   /* bordas, divisores */
+  --muted:    #676B76;   /* texto secundário, labels */
+  --blue:     #0E0EF0;   /* azul da marca */
+  --blue-d:   #3D3DFF;   /* azul para uso sobre fundos escuros */
+
+  /* Fontes */
+  --disp: "Schibsted Grotesk", system-ui, sans-serif;  /* títulos e marca */
+  --body: "Hanken Grotesk",    system-ui, sans-serif;  /* corpo */
+
+  /* Marca (losango) — caminho relativo ao arquivo CSS (../img/) */
+  --mark: url(amenity-mark.png);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+a{ color:inherit; text-decoration:none; }
+
+
+/* --------------------------------------------------------------------------
+   3. UTILITÁRIOS & COMPONENTES BASE
+   -------------------------------------------------------------------------- */
+
+/* Container central */
+.wrap{
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Marca (losango azul) — usada no menu e onde a logo precisar aparecer */
+.mark{
+  width: 30px;
+  height: 30px;
+  background: var(--mark) center/contain no-repeat;
+  flex: none;
+}
+
+/* Diamantes inline (decorativos, mesmo formato da marca) */
+.dia{
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+/* Etiqueta uppercase pequena (labels de seção) */
+.label{
+  font-size: 11px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: var(--body);
+}
+
+/* Wordmark "Amenity" do menu */
+.brand{
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -.01em;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Botões — três variações: fill (azul), line (contorno), lgt (em fundo escuro) */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 30px;
+  font-family: var(--disp);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+  transition: .25s;
+  cursor: pointer;
+}
+.btn.fill{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.fill:hover{ background:var(--ink); border-color:var(--ink); }
+.btn.line:hover{ background:var(--ink); color:var(--bg); }
+.btn.lgt{ border-color:rgba(255,255,255,.5); color:#fff; }
+.btn.lgt:hover{ background:#fff; color:var(--ink); border-color:#fff; }
+
+/* Animação "reveal" — bloco aparece quando entra na tela.
+   A classe .in é adicionada pelo main.js via IntersectionObserver. */
+.reveal{
+  opacity: 0;
+  transform: translateY(32px);
+  transition: .9s cubic-bezier(.16,1,.3,1);
+}
+.reveal.in{
+  opacity: 1;
+  transform: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. TIPOGRAFIA — títulos h1 e h2
+   -------------------------------------------------------------------------- */
+h1{
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: clamp(46px, 8.4vw, 116px);
+  line-height: .96;
+  letter-spacing: -.035em;
+}
+h2{
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. NAVEGAÇÃO (header fixo no topo, compartilhado pelas duas páginas)
+   -------------------------------------------------------------------------- */
+nav{
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(235,237,241,.8);
+  border-bottom: 1px solid transparent;
+  transition: .3s;
+}
+/* Classe .s é adicionada pelo main.js quando a página rola — mostra a borda */
+nav.s{ border-color: var(--line); }
+nav .wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+}
+.nl{ display:flex; gap:38px; }
+.nl a{
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+}
+.nl a::after{
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1.5px;
+  background: var(--blue);
+  transition: .3s;
+}
+.nl a:hover::after{ width: 100%; }
+
+/* Botão "Solicitar proposta" no canto direito do menu */
+.ncta{
+  font-family: var(--disp);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+  padding: 11px 22px;
+  transition: .25s;
+}
+.ncta:hover{ background: var(--blue); color:#fff; border-color: var(--blue); }
+
+@media (max-width: 780px){
+  .nl{ display:none; }
+  .wrap{ padding: 0 24px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. RODAPÉ (compartilhado)
+   -------------------------------------------------------------------------- */
+footer{
+  padding: 38px 0;
+  border-top: 1px solid var(--line);
+}
+footer .wrap{
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 10px;
+  letter-spacing: .03em;
+}
+
+
+/* ==========================================================================
+   PÁGINA: INDEX.HTML (home / landing)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   7. HERO — primeira dobra com headline e CTA
+   -------------------------------------------------------------------------- */
+header.hero{
+  padding: 188px 0 96px;
+  position: relative;
+}
+.hero-tag{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.hero-tag .ln{
+  height: 1px;
+  width: 54px;
+  background: var(--line);
+}
+
+/* Span com classe .it = parte do título destacada em azul */
+.it{ color: var(--blue); }
+
+/* Animação de entrada da hero — fade + slide up, escalonado */
+h1 span{
+  display: block;
+  opacity: 0;
+  transform: translateY(28px);
+  animation: rs 1s forwards;
+}
+h1 span:nth-child(2){ animation-delay: .12s; }
+h1 span:nth-child(3){ animation-delay: .24s; }
+
+.hero-tag,
+.lede,
+.hact{
+  opacity: 0;
+  transform: translateY(24px);
+  animation: rs 1s forwards;
+}
+.hero-tag{ animation-delay: .05s; }
+.lede{     animation-delay: .42s; }
+.hact{     animation-delay: .56s; }
+
+@keyframes rs{ to { opacity:1; transform:none; } }
+
+/* Parágrafo de apoio abaixo da headline */
+.lede{
+  max-width: 600px;
+  font-size: 19px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-top: 34px;
+}
+
+/* Linha de botões CTA */
+.hact{
+  display: flex;
+  gap: 16px;
+  margin-top: 46px;
+  flex-wrap: wrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. MARQUEE — faixa rolante de serviços
+   -------------------------------------------------------------------------- */
+.strip{
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: 22px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mt{
+  display: inline-flex;
+  gap: 50px;
+  animation: mq 24s linear infinite;
+}
+.mt span{
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+@keyframes mq{ to { transform: translateX(-50%); } }
+
+
+/* --------------------------------------------------------------------------
+   9. SEÇÕES — paddings e cabeçalho de seção
+   -------------------------------------------------------------------------- */
+section{ padding: 128px 0; }
+
+/* Cabeçalho de seção: título + numeração */
+.sh{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sn{
+  font-family: var(--disp);
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. GRID DE SERVIÇOS — 3 colunas com 6 cartões + faixa "mais"
+   -------------------------------------------------------------------------- */
+.svc{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+}
+.svc > div{
+  padding: 42px 36px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: .3s;
+}
+.svc > div:nth-child(3n){ border-right: none; }
+.svc > div:hover{ background: var(--surface); }
+
+.svc .si{
+  font-family: var(--disp);
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+.svc h3{
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 12px;
+  letter-spacing: -.02em;
+}
+.svc p{
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Linha "Aberta a desenvolver..." abaixo dos cartões */
+.svc .more{
+  padding: 34px 36px;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 880px){
+  .svc{ grid-template-columns: 1fr; }
+  .svc > div{ border-right: none; }
+}
+
+
+/* --------------------------------------------------------------------------
+   11. PILARES DO MÉTODO — três colunas
+   -------------------------------------------------------------------------- */
+.pill{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+.pill .pn{
+  font-family: var(--disp);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.pill h3{
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 24px;
+  margin: 18px 0 12px;
+  letter-spacing: -.02em;
+}
+.pill p{
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 780px){
+  .pill{ grid-template-columns: 1fr; gap: 36px; }
+}
+
+
+/* --------------------------------------------------------------------------
+   12. PRÉVIA DE PORTFÓLIO (na index) — 3 cards com hover preto
+   -------------------------------------------------------------------------- */
+.pf{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.pf a{
+  background: var(--surface);
+  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.pf a::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: .45s cubic-bezier(.7,0,.2,1);
+}
+.pf a:hover::before{ transform: scaleY(1); }
+.pf a *{ position: relative; z-index: 1; transition: .4s; }
+.pf a:hover *{ color: #fff; }
+
+.pf .pk{
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.pf .pt{
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 21px;
+}
+
+@media (max-width: 780px){
+  .pf{ grid-template-columns: 1fr; }
+}
+
+
+/* --------------------------------------------------------------------------
+   13. SEÇÃO CTA — bloco escuro de contato no rodapé da home
+   -------------------------------------------------------------------------- */
+.cta{
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  padding: 140px 0;
+}
+.cta h2{
+  max-width: 16ch;
+  margin: 0 auto 18px;
+}
+.cta .it{ color: var(--blue-d); }
+.cta p{
+  color: #9aa0ad;
+  font-size: 18px;
+  max-width: 46ch;
+  margin: 0 auto 44px;
+}
+
+
+/* ==========================================================================
+   PÁGINA: PORTFOLIO.HTML
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   14. HEADER DO PORTFÓLIO
+   -------------------------------------------------------------------------- */
+header.pf-head{
+  padding: 172px 0 70px;
+}
+.et{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.et .ln{
+  height: 1px;
+  width: 54px;
+  background: var(--line);
+}
+.sub{
+  margin-top: 24px;
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. FILTROS — botões para filtrar projetos por categoria
+   -------------------------------------------------------------------------- */
+.flt{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 54px 0 46px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.flt button{
+  font-family: var(--disp);
+  background: none;
+  border: 1.5px solid var(--line);
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--muted);
+  transition: .22s;
+}
+/* .a = botão ativo (classe adicionada pelo portfolio.js) */
+.flt button.a,
+.flt button:hover{
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+
+/* --------------------------------------------------------------------------
+   16. GRID DE PROJETOS — 2 colunas, cards com revelação preta no hover
+   -------------------------------------------------------------------------- */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 80px;
+}
+.cd{
+  background: var(--surface);
+  aspect-ratio: 3/2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px;
+  position: relative;
+  overflow: hidden;
+}
+.cd::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: .5s cubic-bezier(.7,0,.2,1);
+}
+.cd:hover::after{ transform: translateY(0); }
+.cd > *{ position: relative; z-index: 1; transition: .4s; }
+.cd:hover > *{ color: #fff; }
+
+.cd .i{
+  font-family: var(--disp);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.cd:hover .i{ color: var(--blue-d); }
+
+.cd .k{
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cd:hover .k{ color: #9aa0ad; }
+
+.cd .t{
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -.02em;
+  max-width: 14ch;
+}
+.cd .m{
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 18px;
+}
+.cd:hover .m{ color: #9aa0ad; }
+
+.cd.media-card{
+  padding: 0;
+  background: #000;
+}
+.cd.media-card::after{
+  content: none;
+}
+.cd.media-card iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 780px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+
+/* --------------------------------------------------------------------------
+   17. BLOCO DE NOTA — fundo escuro com aviso/instrução
+   -------------------------------------------------------------------------- */
+.note{
+  background: var(--ink);
+  color: #fff;
+  padding: 42px;
+  margin-bottom: 80px;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+.note .dia{
+  background: var(--blue-d);
+  margin-top: 7px;
+  flex: none;
+}
+.note p{
+  font-size: 17px;
+  line-height: 1.6;
+  color: #cdd1da;
+}

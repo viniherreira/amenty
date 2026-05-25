@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amenity — Portfólio</title>
+
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos do site -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       MENU FIXO
+       ============================================================ -->
+  <nav id="nav">
+    <div class="wrap">
+      <a href="index.html" class="brand">
+        <span class="mark"></span> Amenity
+      </a>
+      <div class="nl">
+        <a href="index.html#servicos">Serviços</a>
+        <a href="index.html#metodo">Método</a>
+        <a href="portfolio.html">Portfólio</a>
+      </div>
+      <a href="index.html#contato" class="ncta">Solicitar proposta</a>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HEADER DO PORTFÓLIO
+       ============================================================ -->
+  <header class="pf-head">
+    <div class="wrap">
+
+      <div class="et">
+        <span class="mark"></span>
+        <span class="label">Portfólio</span>
+        <span class="ln"></span>
+      </div>
+
+      <h1>Eventos que<br>viraram <span class="it">imagem.</span></h1>
+
+      <p class="sub">
+        Seleção de coberturas audiovisuais. Substitua cada bloco pelos
+        projetos reais — capa, cliente e tipo de evento.
+      </p>
+
+      <!-- Botões de filtro (controlados por portfolio.js) -->
+      <div class="flt">
+        <button class="a" data-f="all">Todos</button>
+        <button data-f="corp">Corporativo</button>
+        <button data-f="cob">Cobertura</button>
+        <button data-f="soc">Conteúdo · Instagram</button>
+        <button data-f="vid">Vídeo</button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       GRID DE PROJETOS
+       Cada .cd tem um data-c com a categoria que o filtro usa.
+       Substituir cada card pela capa real, cliente e tipo de evento.
+       ============================================================ -->
+  <div class="wrap">
+
+    <div class="grid">
+
+      <div class="cd media-card" data-c="corp">
+        <iframe
+          src="https://www.youtube.com/embed/YGmbPbh00Uw"
+          title="Evento corporativo 1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="cd" data-c="cob">
+        <div class="i">◆ 02</div>
+        <div class="k">Cobertura completa</div>
+        <div class="t">Substituir por projeto</div>
+        <div class="m"><span>Cliente</span><span>Audiovisual</span></div>
+      </div>
+
+      <div class="cd" data-c="soc">
+        <div class="i">◆ 03</div>
+        <div class="k">Conteúdo · Instagram</div>
+        <div class="t">Substituir por projeto</div>
+        <div class="m"><span>Cliente</span><span>Social media</span></div>
+      </div>
+
+      <div class="cd" data-c="vid">
+        <div class="i">◆ 04</div>
+        <div class="k">Vídeo</div>
+        <div class="t">Substituir por projeto</div>
+        <div class="m"><span>Cliente</span><span>Videomaker</span></div>
+      </div>
+
+      <div class="cd" data-c="corp">
+        <div class="i">◆ 05</div>
+        <div class="k">Evento corporativo</div>
+        <div class="t">Substituir por projeto</div>
+        <div class="m"><span>Cliente</span><span>Cobertura</span></div>
+      </div>
+
+      <div class="cd" data-c="vid">
+        <div class="i">◆ 06</div>
+        <div class="k">Filme do evento</div>
+        <div class="t">Substituir por projeto</div>
+        <div class="m"><span>Cliente</span><span>Videomaker câmera</span></div>
+      </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         BLOCO DE NOTA
+         ============================================================ -->
+    <div class="note">
+      <span class="dia"></span>
+      <p>
+        Cada card recebe a capa real do projeto: foto forte, nome do cliente
+        e tipo de evento. Quando houver vídeo, adicione o link.
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer>
+    <div class="wrap">
+      <span>Amenity Creative © 2026 — Produtora de audiovisual para eventos</span>
+      <span>São Paulo · Brasil</span>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>
