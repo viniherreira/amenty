@@ -23,7 +23,7 @@
   --body: "Hanken Grotesk",    system-ui, sans-serif;  /* corpo */
 
   /* Marca (losango) — caminho relativo ao arquivo CSS (../img/) */
-  --mark: url(amenity-mark.png);
+  --mark: url(fotos/logo.png);
 }
 
 
