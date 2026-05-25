@@ -44,3 +44,13 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach(el => el.classList.add('in'));
 }
+
+document.querySelectorAll('video').forEach(video => {
+  video.muted = false;
+  video.volume = 1;
+
+  video.addEventListener('play', () => {
+    video.muted = false;
+    video.volume = 1;
+  });
+});
